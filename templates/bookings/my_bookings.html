@@ -1,0 +1,41 @@
+{% extends 'bookings/base.html' %}
+{% block content %}
+<h3>My Bookings</h3>
+
+<h5 class="mt-3">Current</h5>
+<table class="table table-bordered">
+  <thead><tr><th>Trip</th><th>Seats</th><th>Total</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    {% for b in current %}
+    <tr>
+      <td>{{ b.travel_option }}</td>
+      <td>{{ b.num_seats }}</td>
+      <td>₹ {{ b.total_price }}</td>
+      <td>{{ b.booking_date|date:"Y-m-d H:i" }}</td>
+      <td><span class="badge bg-success">{{ b.status }}</span></td>
+      <td><a href="{% url 'cancel_booking' b.id %}" class="btn btn-sm btn-outline-danger">Cancel</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-muted text-center">No current bookings.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5 class="mt-4">Past / Cancelled</h5>
+<table class="table table-bordered">
+  <thead><tr><th>Trip</th><th>Seats</th><th>Total</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for b in past %}
+    <tr>
+      <td>{{ b.travel_option }}</td>
+      <td>{{ b.num_seats }}</td>
+      <td>₹ {{ b.total_price }}</td>
+      <td>{{ b.booking_date|date:"Y-m-d H:i" }}</td>
+      <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-muted text-center">No past bookings.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

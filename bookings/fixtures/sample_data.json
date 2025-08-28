@@ -1,0 +1,38 @@
+[
+  {
+    "model": "bookings.traveloption",
+    "pk": 1,
+    "fields": {
+      "type": "Bus",
+      "source": "Pune",
+      "destination": "Mumbai",
+      "departure_datetime": "2025-09-10T09:00:00Z",
+      "price": "799.00",
+      "available_seats": 30
+    }
+  },
+  {
+    "model": "bookings.traveloption",
+    "pk": 2,
+    "fields": {
+      "type": "Train",
+      "source": "Nashik",
+      "destination": "Pune",
+      "departure_datetime": "2025-09-12T06:30:00Z",
+      "price": "499.00",
+      "available_seats": 100
+    }
+  },
+  {
+    "model": "bookings.traveloption",
+    "pk": 3,
+    "fields": {
+      "type": "Flight",
+      "source": "Mumbai",
+      "destination": "Delhi",
+      "departure_datetime": "2025-09-15T14:15:00Z",
+      "price": "5499.00",
+      "available_seats": 20
+    }
+  }
+]
